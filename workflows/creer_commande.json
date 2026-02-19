@@ -1,0 +1,92 @@
+{
+    "name": "Tool: creer_commande",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "g1",
+            "name": "Workflow Trigger",
+            "type": "n8n-nodes-base.executeWorkflowTrigger",
+            "typeVersion": 1,
+            "position": [
+                200,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "jsCode": "const date = new Date().toISOString().split('T')[0].replace(/-/g, '');\nconst orderRef = `ORD-${date}-${Math.floor(1000 + Math.random() * 9000)}`;\nreturn { json: { ...$json, order_id: orderRef, status: 'en_attente', created_at: new Date().toISOString() } };"
+            },
+            "id": "g2",
+            "name": "Generate Reference",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                420,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "append",
+                "documentId": {
+                    "__rl": true,
+                    "value": "YOUR_GOOGLE_SHEET_ID",
+                    "mode": "id"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "Orders",
+                    "mode": "name"
+                },
+                "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": [
+                        {
+                            "column": "order_id",
+                            "value": "={{ $json.order_id }}"
+                        },
+                        {
+                            "column": "customer_name",
+                            "value": "={{ $json.customer_name }}"
+                        }
+                    ]
+                }
+            },
+            "id": "g3",
+            "name": "Save Order",
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.5,
+            "position": [
+                640,
+                200
+            ]
+        }
+    ],
+    "connections": {
+        "Workflow Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Generate Reference",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Generate Reference": {
+            "main": [
+                [
+                    {
+                        "node": "Save Order",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    }
+}

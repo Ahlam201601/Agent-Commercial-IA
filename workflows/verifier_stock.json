@@ -1,0 +1,64 @@
+{
+    "name": "Tool: verifier_stock",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "j1",
+            "name": "Workflow Trigger",
+            "type": "n8n-nodes-base.executeWorkflowTrigger",
+            "typeVersion": 1,
+            "position": [
+                200,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "search",
+                "documentId": {
+                    "__rl": true,
+                    "value": "YOUR_GOOGLE_SHEET_ID",
+                    "mode": "id"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "Catalog",
+                    "mode": "name"
+                },
+                "filters": {
+                    "conditions": [
+                        {
+                            "key": "id",
+                            "operator": "equal",
+                            "value": "={{ $json.product_id }}"
+                        }
+                    ]
+                }
+            },
+            "id": "j2",
+            "name": "Check Stock",
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.5,
+            "position": [
+                420,
+                200
+            ]
+        }
+    ],
+    "connections": {
+        "Workflow Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Check Stock",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    }
+}

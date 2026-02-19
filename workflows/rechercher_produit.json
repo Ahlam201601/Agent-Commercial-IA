@@ -1,0 +1,88 @@
+{
+    "name": "Tool: rechercher_produit",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "e1",
+            "name": "Workflow Trigger",
+            "type": "n8n-nodes-base.executeWorkflowTrigger",
+            "typeVersion": 1,
+            "position": [
+                200,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "search",
+                "documentId": {
+                    "__rl": true,
+                    "value": "YOUR_GOOGLE_SHEET_ID",
+                    "mode": "id"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "Catalog",
+                    "mode": "name"
+                },
+                "filters": {
+                    "conditions": [
+                        {
+                            "key": "name",
+                            "operator": "contains",
+                            "value": "={{ $json.query }}"
+                        }
+                    ]
+                }
+            },
+            "id": "e2",
+            "name": "Search Catalog",
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.5,
+            "position": [
+                420,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "jsCode": "return items.map(item => ({ json: item.json }));"
+            },
+            "id": "e3",
+            "name": "Format Results",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                640,
+                200
+            ]
+        }
+    ],
+    "connections": {
+        "Workflow Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Search Catalog",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Search Catalog": {
+            "main": [
+                [
+                    {
+                        "node": "Format Results",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "name": "Tool: calculer_prix_negocie",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "f1",
+            "name": "Workflow Trigger",
+            "type": "n8n-nodes-base.executeWorkflowTrigger",
+            "typeVersion": 1,
+            "position": [
+                200,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "search",
+                "documentId": {
+                    "__rl": true,
+                    "value": "YOUR_GOOGLE_SHEET_ID",
+                    "mode": "id"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "Catalog",
+                    "mode": "name"
+                },
+                "filters": {
+                    "conditions": [
+                        {
+                            "key": "id",
+                            "operator": "equal",
+                            "value": "={{ $json.product_id }}"
+                        }
+                    ]
+                }
+            },
+            "id": "f2",
+            "name": "Get Product Info",
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.5,
+            "position": [
+                420,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "jsCode": "const product = $(\"Get Product Info\").first().json;\nconst proposed = $json.proposed_price;\nconst base_price = parseFloat(product.price);\nconst min_price = parseFloat(product.min_price);\nlet response = {};\nif (proposed >= base_price) {\n  response = { decision: \"accepted\", final_price: proposed, message: \"C'est parfait !\" };\n} else if (proposed >= min_price) {\n  response = { decision: \"accepted\", final_price: proposed, message: \"D'accord, c'est vendu !\" };\n} else {\n  const counter = Math.max(min_price, (base_price + proposed) / 2);\n  response = { decision: \"counter_offer\", final_price: Math.round(counter), message: \"Le mieux que je puisse faire est \" + Math.round(counter) + \" MAD.\" };\n}\nreturn { json: response };"
+            },
+            "id": "f3",
+            "name": "Negotiation Engine",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                640,
+                200
+            ]
+        }
+    ],
+    "connections": {
+        "Workflow Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Get Product Info",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Product Info": {
+            "main": [
+                [
+                    {
+                        "node": "Negotiation Engine",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    }
+}

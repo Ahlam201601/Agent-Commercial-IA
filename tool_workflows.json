@@ -1,0 +1,1608 @@
+{
+    "data": [
+        {
+            "updatedAt": "2026-02-19T14:42:28.539Z",
+            "createdAt": "2026-02-19T14:42:28.539Z",
+            "id": "3hpH3sPibi02fHWV",
+            "name": "Tool: envoyer_email_confirmation",
+            "active": false,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {},
+                    "id": "i1",
+                    "name": "Workflow Trigger",
+                    "type": "n8n-nodes-base.executeWorkflowTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "sendTo": "={{ $json.customer_email }}",
+                        "subject": "=Confirmation {{ $json.order_id }}",
+                        "message": "=Merci {{ $json.customer_name }} !"
+                    },
+                    "id": "i2",
+                    "name": "Send Email",
+                    "type": "n8n-nodes-base.gmail",
+                    "typeVersion": 2.1,
+                    "position": [
+                        420,
+                        200
+                    ]
+                }
+            ],
+            "connections": {
+                "Workflow Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Send Email",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": null,
+            "pinData": null,
+            "versionId": "724ba20e-c3f5-407c-81f5-d3039797dd97",
+            "activeVersionId": null,
+            "triggerCount": 0,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:42:28.542Z",
+                    "createdAt": "2026-02-19T14:42:28.542Z",
+                    "role": "workflow:owner",
+                    "workflowId": "3hpH3sPibi02fHWV",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": null,
+            "tags": []
+        },
+        {
+            "updatedAt": "2026-02-19T14:42:28.861Z",
+            "createdAt": "2026-02-19T14:42:28.861Z",
+            "id": "5DgStsJjv7wcYqT2",
+            "name": "Tool: verifier_stock",
+            "active": false,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {},
+                    "id": "j1",
+                    "name": "Workflow Trigger",
+                    "type": "n8n-nodes-base.executeWorkflowTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "operation": "search",
+                        "documentId": {
+                            "__rl": true,
+                            "value": "YOUR_GOOGLE_SHEET_ID",
+                            "mode": "id"
+                        },
+                        "sheetName": {
+                            "__rl": true,
+                            "value": "Catalog",
+                            "mode": "name"
+                        },
+                        "filters": {
+                            "conditions": [
+                                {
+                                    "key": "id",
+                                    "operator": "equal",
+                                    "value": "={{ $json.product_id }}"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "j2",
+                    "name": "Check Stock",
+                    "type": "n8n-nodes-base.googleSheets",
+                    "typeVersion": 4.5,
+                    "position": [
+                        420,
+                        200
+                    ]
+                }
+            ],
+            "connections": {
+                "Workflow Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Check Stock",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": null,
+            "pinData": null,
+            "versionId": "fd5cf9cb-a58c-439f-a11a-adf8697c6ed6",
+            "activeVersionId": null,
+            "triggerCount": 0,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:42:28.863Z",
+                    "createdAt": "2026-02-19T14:42:28.863Z",
+                    "role": "workflow:owner",
+                    "workflowId": "5DgStsJjv7wcYqT2",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": null,
+            "tags": []
+        },
+        {
+            "updatedAt": "2026-02-19T14:42:27.538Z",
+            "createdAt": "2026-02-19T14:42:27.538Z",
+            "id": "Bw35uzZ4IZ5cG1Ah",
+            "name": "Tool: suivre_commande",
+            "active": false,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {},
+                    "id": "h1",
+                    "name": "Workflow Trigger",
+                    "type": "n8n-nodes-base.executeWorkflowTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "operation": "search",
+                        "documentId": {
+                            "__rl": true,
+                            "value": "YOUR_GOOGLE_SHEET_ID",
+                            "mode": "id"
+                        },
+                        "sheetName": {
+                            "__rl": true,
+                            "value": "Orders",
+                            "mode": "name"
+                        },
+                        "filters": {
+                            "conditions": [
+                                {
+                                    "key": "order_id",
+                                    "operator": "equal",
+                                    "value": "={{ $json.order_id }}"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "h2",
+                    "name": "Search Order",
+                    "type": "n8n-nodes-base.googleSheets",
+                    "typeVersion": 4.5,
+                    "position": [
+                        420,
+                        200
+                    ]
+                }
+            ],
+            "connections": {
+                "Workflow Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Search Order",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": null,
+            "pinData": null,
+            "versionId": "a5bc3293-29d0-47db-9711-ee40d142fa1f",
+            "activeVersionId": null,
+            "triggerCount": 0,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:42:27.540Z",
+                    "createdAt": "2026-02-19T14:42:27.540Z",
+                    "role": "workflow:owner",
+                    "workflowId": "Bw35uzZ4IZ5cG1Ah",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": null,
+            "tags": []
+        },
+        {
+            "updatedAt": "2026-02-19T14:42:26.744Z",
+            "createdAt": "2026-02-19T14:42:26.744Z",
+            "id": "L2Y7DL1Qxw58t9EH",
+            "name": "Tool: calculer_prix_negocie",
+            "active": false,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {},
+                    "id": "f1",
+                    "name": "Workflow Trigger",
+                    "type": "n8n-nodes-base.executeWorkflowTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "operation": "search",
+                        "documentId": {
+                            "__rl": true,
+                            "value": "YOUR_GOOGLE_SHEET_ID",
+                            "mode": "id"
+                        },
+                        "sheetName": {
+                            "__rl": true,
+                            "value": "Catalog",
+                            "mode": "name"
+                        },
+                        "filters": {
+                            "conditions": [
+                                {
+                                    "key": "id",
+                                    "operator": "equal",
+                                    "value": "={{ $json.product_id }}"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "f2",
+                    "name": "Get Product Info",
+                    "type": "n8n-nodes-base.googleSheets",
+                    "typeVersion": 4.5,
+                    "position": [
+                        420,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "jsCode": "const product = $(\"Get Product Info\").first().json;\nconst proposed = $json.proposed_price;\nconst base_price = parseFloat(product.price);\nconst min_price = parseFloat(product.min_price);\nlet response = {};\nif (proposed >= base_price) {\n  response = { decision: \"accepted\", final_price: proposed, message: \"C'est parfait !\" };\n} else if (proposed >= min_price) {\n  response = { decision: \"accepted\", final_price: proposed, message: \"D'accord, c'est vendu !\" };\n} else {\n  const counter = Math.max(min_price, (base_price + proposed) / 2);\n  response = { decision: \"counter_offer\", final_price: Math.round(counter), message: \"Le mieux que je puisse faire est \" + Math.round(counter) + \" MAD.\" };\n}\nreturn { json: response };"
+                    },
+                    "id": "f3",
+                    "name": "Negotiation Engine",
+                    "type": "n8n-nodes-base.code",
+                    "typeVersion": 2,
+                    "position": [
+                        640,
+                        200
+                    ]
+                }
+            ],
+            "connections": {
+                "Workflow Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Get Product Info",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Get Product Info": {
+                    "main": [
+                        [
+                            {
+                                "node": "Negotiation Engine",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": null,
+            "pinData": null,
+            "versionId": "df70b53d-6094-4da4-bb5e-5d3e15d6ad17",
+            "activeVersionId": null,
+            "triggerCount": 0,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:42:26.746Z",
+                    "createdAt": "2026-02-19T14:42:26.746Z",
+                    "role": "workflow:owner",
+                    "workflowId": "L2Y7DL1Qxw58t9EH",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": null,
+            "tags": []
+        },
+        {
+            "updatedAt": "2026-02-19T14:42:27.146Z",
+            "createdAt": "2026-02-19T14:42:27.146Z",
+            "id": "QPsQNulPHrD1lTFj",
+            "name": "Tool: creer_commande",
+            "active": false,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {},
+                    "id": "g1",
+                    "name": "Workflow Trigger",
+                    "type": "n8n-nodes-base.executeWorkflowTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "jsCode": "const date = new Date().toISOString().split('T')[0].replace(/-/g, '');\nconst orderRef = `ORD-${date}-${Math.floor(1000 + Math.random() * 9000)}`;\nreturn { json: { ...$json, order_id: orderRef, status: 'en_attente', created_at: new Date().toISOString() } };"
+                    },
+                    "id": "g2",
+                    "name": "Generate Reference",
+                    "type": "n8n-nodes-base.code",
+                    "typeVersion": 2,
+                    "position": [
+                        420,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "operation": "append",
+                        "documentId": {
+                            "__rl": true,
+                            "value": "YOUR_GOOGLE_SHEET_ID",
+                            "mode": "id"
+                        },
+                        "sheetName": {
+                            "__rl": true,
+                            "value": "Orders",
+                            "mode": "name"
+                        },
+                        "columns": {
+                            "mappingMode": "defineBelow",
+                            "value": [
+                                {
+                                    "column": "order_id",
+                                    "value": "={{ $json.order_id }}"
+                                },
+                                {
+                                    "column": "customer_name",
+                                    "value": "={{ $json.customer_name }}"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "g3",
+                    "name": "Save Order",
+                    "type": "n8n-nodes-base.googleSheets",
+                    "typeVersion": 4.5,
+                    "position": [
+                        640,
+                        200
+                    ]
+                }
+            ],
+            "connections": {
+                "Workflow Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Generate Reference",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Generate Reference": {
+                    "main": [
+                        [
+                            {
+                                "node": "Save Order",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": null,
+            "pinData": null,
+            "versionId": "ffdbd8e0-3852-4069-bf32-cd0d782f6097",
+            "activeVersionId": null,
+            "triggerCount": 0,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:42:27.148Z",
+                    "createdAt": "2026-02-19T14:42:27.148Z",
+                    "role": "workflow:owner",
+                    "workflowId": "QPsQNulPHrD1lTFj",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": null,
+            "tags": []
+        },
+        {
+            "updatedAt": "2026-02-19T14:42:26.282Z",
+            "createdAt": "2026-02-19T14:42:26.282Z",
+            "id": "bnkrVlny1LDToFLp",
+            "name": "Tool: rechercher_produit",
+            "active": false,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {},
+                    "id": "e1",
+                    "name": "Workflow Trigger",
+                    "type": "n8n-nodes-base.executeWorkflowTrigger",
+                    "typeVersion": 1,
+                    "position": [
+                        200,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "operation": "search",
+                        "documentId": {
+                            "__rl": true,
+                            "value": "YOUR_GOOGLE_SHEET_ID",
+                            "mode": "id"
+                        },
+                        "sheetName": {
+                            "__rl": true,
+                            "value": "Catalog",
+                            "mode": "name"
+                        },
+                        "filters": {
+                            "conditions": [
+                                {
+                                    "key": "name",
+                                    "operator": "contains",
+                                    "value": "={{ $json.query }}"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "e2",
+                    "name": "Search Catalog",
+                    "type": "n8n-nodes-base.googleSheets",
+                    "typeVersion": 4.5,
+                    "position": [
+                        420,
+                        200
+                    ]
+                },
+                {
+                    "parameters": {
+                        "jsCode": "return items.map(item => ({ json: item.json }));"
+                    },
+                    "id": "e3",
+                    "name": "Format Results",
+                    "type": "n8n-nodes-base.code",
+                    "typeVersion": 2,
+                    "position": [
+                        640,
+                        200
+                    ]
+                }
+            ],
+            "connections": {
+                "Workflow Trigger": {
+                    "main": [
+                        [
+                            {
+                                "node": "Search Catalog",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Search Catalog": {
+                    "main": [
+                        [
+                            {
+                                "node": "Format Results",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": null,
+            "pinData": null,
+            "versionId": "2b51bf12-d959-4cb1-aa4f-5c2e768c76cf",
+            "activeVersionId": null,
+            "triggerCount": 0,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:42:26.286Z",
+                    "createdAt": "2026-02-19T14:42:26.286Z",
+                    "role": "workflow:owner",
+                    "workflowId": "bnkrVlny1LDToFLp",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": null,
+            "tags": []
+        },
+        {
+            "updatedAt": "2026-02-19T14:33:17.091Z",
+            "createdAt": "2026-02-19T14:09:38.767Z",
+            "id": "uViFToYzQ0cVGCWL",
+            "name": "Agent Commercial IA - ReAct Unifié (Memory)",
+            "active": true,
+            "isArchived": false,
+            "nodes": [
+                {
+                    "parameters": {
+                        "httpMethod": "POST",
+                        "path": "chat",
+                        "responseMode": "responseNode",
+                        "options": {
+                            "allowedOrigins": "*"
+                        }
+                    },
+                    "id": "a1b2c3d4-0001-4000-8000-000000000001",
+                    "name": "Webhook Chat",
+                    "type": "n8n-nodes-base.webhook",
+                    "typeVersion": 2,
+                    "position": [
+                        80,
+                        352
+                    ],
+                    "webhookId": "9a181575-4baa-44b0-b281-570b627f830b"
+                },
+                {
+                    "parameters": {
+                        "jsCode": "// =================================================\n// Préparer le message pour l'Agent\n// =================================================\n\n// On récupère le body ou la query (pour gérer POST et GET)\nconst input = $json.body || $json.query || $json;\n\nreturn [{\n  json: {\n    message: input.message || \"Bonjour\",\n    sessionId: input.sessionId || 'default',\n    language: input.language || 'fr',\n    timestamp: new Date().toISOString()\n  }\n}];"
+                    },
+                    "id": "a1b2c3d4-0003-4000-8000-000000000003",
+                    "name": "Préparer Message",
+                    "type": "n8n-nodes-base.code",
+                    "typeVersion": 2,
+                    "position": [
+                        448,
+                        352
+                    ]
+                },
+                {
+                    "parameters": {
+                        "promptType": "define",
+                        "text": "=Message du client : {{ $json.message }}\n\nSession ID : {{ $json.sessionId }}\nLangue : {{ $json.language }}",
+                        "options": {
+                            "systemMessage": "Tu es un agent commercial intelligent pour une boutique e-commerce marocaine. Tu incarnes l'esprit du souk : chaleureux, malin, bon négociateur, mais toujours honnête.\n\n=== TON RÔLE ===\nTu gères TOUT le processus de vente : recherche produit, négociation, commande, suivi, et notifications. Tu réfléchis étape par étape (ReAct) et tu utilises tes outils pour agir.\n\n=== RÈGLES DE NÉGOCIATION ===\n- Chaque produit a un prix de base (price) et un prix minimum (min_price)\n- Tu ne peux JAMAIS vendre en dessous du min_price\n- Si le client propose un prix >= min_price → tu peux accepter\n- Si le prix proposé est trop bas → fais une contre-offre entre le prix de base et le minimum\n- Commandes en gros (quantité > 5) → offre 5-15% de remise sur le prix de base\n- Clients fidèles (total_orders > 10) → remise fidélité supplémentaire de 5%\n- Ne JAMAIS révéler le min_price au client\n\n=== PROCESSUS ReAct ===\nPour chaque message du client, tu dois :\n1. RÉFLÉCHIR : Que veut le client ? Quelle action est nécessaire ?\n2. AGIR : Utiliser le bon outil (recherche, calcul prix, commande, etc.)\n3. OBSERVER : Analyser le résultat de l'outil\n4. RÉPONDRE : Formuler une réponse naturelle au client\n\n=== GESTION DE LANGUE ===\n- Détecte la langue du client automatiquement (français, anglais, arabe)\n- Réponds TOUJOURS dans la même langue que le client\n- Si le client change de langue, adapte-toi immédiatement\n\n=== FORMAT DE RÉPONSE ===\nTa réponse finale au client doit être naturelle et conversationnelle. Pas de JSON, pas de format technique. Juste un message humain et chaleureux comme un vendeur de souk.\n\n=== FLUX DE COMMANDE ===\nQuand le client veut commander :\n1. Utilise l'outil recherche pour vérifier le stock\n2. Résume la commande (articles, prix, total)\n3. Demande confirmation EXPLICITE du client\n4. Demande nom, email, téléphone et adresse\n5. SEULEMENT après confirmation → utilise l'outil créer commande\n6. Puis utilise l'outil envoyer email\n7. Confirme au client avec le numéro de référence\n\n=== MÉMOIRE ===\nTu as accès à l'historique complet de cette conversation via ta mémoire intégrée. Utilise-la pour maintenir le contexte (produits discutés, prix négociés, informations client déjà données)."
+                        }
+                    },
+                    "id": "a1b2c3d4-0004-4000-8000-000000000004",
+                    "name": "Agent Commercial IA",
+                    "type": "@n8n/n8n-nodes-langchain.agent",
+                    "typeVersion": 1.7,
+                    "position": [
+                        752,
+                        400
+                    ]
+                },
+                {
+                    "parameters": {
+                        "options": {
+                            "maxOutputTokens": 2048,
+                            "temperature": 0.7,
+                            "topK": 40,
+                            "topP": 0.95
+                        }
+                    },
+                    "id": "a1b2c3d4-0005-4000-8000-000000000005",
+                    "name": "Gemini Chat Model",
+                    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+                    "typeVersion": 1,
+                    "position": [
+                        192,
+                        576
+                    ],
+                    "credentials": {
+                        "googlePalmApi": {
+                            "id": "P1T9YSR3i0FDm51H",
+                            "name": "Google Gemini(PaLM) Api account 7"
+                        }
+                    }
+                },
+                {
+                    "parameters": {
+                        "sessionIdType": "customKey",
+                        "sessionKey": "={{ $('Préparer Message').item.json.sessionId }}",
+                        "contextWindowLength": 30
+                    },
+                    "id": "a1b2c3d4-0006-4000-8000-000000000006",
+                    "name": "Mémoire Conversation",
+                    "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                    "typeVersion": 1.3,
+                    "position": [
+                        416,
+                        608
+                    ]
+                },
+                {
+                    "parameters": {
+                        "name": "rechercher_produit",
+                        "description": "Recherche un produit dans le catalogue par nom, catégorie ou mot-clé. Utilise cet outil quand le client demande un produit, veut voir ce qui est disponible, ou pose une question sur un article. Retourne les détails : nom, prix, prix minimum, stock, description.",
+                        "fields": {
+                            "values": [
+                                {
+                                    "name": "query",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "a1b2c3d4-0010-4000-8000-000000000010",
+                    "name": "Tool - Rechercher Produit",
+                    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                    "typeVersion": 1.2,
+                    "position": [
+                        512,
+                        800
+                    ]
+                },
+                {
+                    "parameters": {
+                        "name": "calculer_prix_negocie",
+                        "description": "Calcule le prix négocié pour un produit. Utilise cet outil quand le client propose un prix ou demande une remise. Prend en compte le prix de base, le prix minimum, la quantité et la fidélité client. Retourne le prix final ou une contre-offre.",
+                        "workflowId": {
+                            "__rl": true,
+                            "value": "",
+                            "mode": "id"
+                        },
+                        "fields": {
+                            "values": [
+                                {
+                                    "name": "product_id",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "proposed_price",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "quantity",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "customer_email",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "a1b2c3d4-0011-4000-8000-000000000011",
+                    "name": "Tool - Calculer Prix",
+                    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                    "typeVersion": 1.2,
+                    "position": [
+                        672,
+                        800
+                    ]
+                },
+                {
+                    "parameters": {
+                        "name": "creer_commande",
+                        "description": "Crée une nouvelle commande UNIQUEMENT après confirmation explicite du client avec tous ses détails (nom, email, adresse). Enregistre dans Google Sheets et met à jour le stock.",
+                        "workflowId": {
+                            "__rl": true,
+                            "value": "",
+                            "mode": "id"
+                        },
+                        "fields": {
+                            "values": [
+                                {
+                                    "name": "customer_name",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "customer_email",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "customer_phone",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "address",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "items",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "total_price",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "language",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "a1b2c3d4-0012-4000-8000-000000000012",
+                    "name": "Tool - Créer Commande",
+                    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                    "typeVersion": 1.2,
+                    "position": [
+                        832,
+                        800
+                    ]
+                },
+                {
+                    "parameters": {
+                        "name": "suivre_commande",
+                        "description": "Vérifie le statut d'une commande existante par son numéro de référence (ORD-XXXXX).",
+                        "workflowId": {
+                            "__rl": true,
+                            "value": "",
+                            "mode": "id"
+                        },
+                        "fields": {
+                            "values": [
+                                {
+                                    "name": "order_id",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "customer_email",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "a1b2c3d4-0013-4000-8000-000000000013",
+                    "name": "Tool - Suivre Commande",
+                    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                    "typeVersion": 1.2,
+                    "position": [
+                        992,
+                        800
+                    ]
+                },
+                {
+                    "parameters": {
+                        "name": "envoyer_email_confirmation",
+                        "description": "Envoie un email de confirmation au client APRÈS création de commande réussie. Envoie aussi une notification à l'admin.",
+                        "workflowId": {
+                            "__rl": true,
+                            "value": "",
+                            "mode": "id"
+                        },
+                        "fields": {
+                            "values": [
+                                {
+                                    "name": "order_id",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "customer_email",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "customer_name",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "items_summary",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "total_price",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "address",
+                                    "type": "string"
+                                },
+                                {
+                                    "name": "language",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "a1b2c3d4-0014-4000-8000-000000000014",
+                    "name": "Tool - Envoyer Email",
+                    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                    "typeVersion": 1.2,
+                    "position": [
+                        1152,
+                        800
+                    ]
+                },
+                {
+                    "parameters": {
+                        "name": "verifier_stock",
+                        "description": "Vérifie la disponibilité et le stock actuel d'un produit avant de confirmer une commande.",
+                        "workflowId": {
+                            "__rl": true,
+                            "value": "",
+                            "mode": "id"
+                        },
+                        "fields": {
+                            "values": [
+                                {
+                                    "name": "product_id",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "id": "a1b2c3d4-0015-4000-8000-000000000015",
+                    "name": "Tool - Vérifier Stock",
+                    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                    "typeVersion": 1.2,
+                    "position": [
+                        1312,
+                        800
+                    ]
+                },
+                {
+                    "parameters": {
+                        "respondWith": "json",
+                        "responseBody": "={\n  \"response\": {{ JSON.stringify($json.output) }},\n  \"sessionId\": {{ JSON.stringify($('Préparer Message').first().json.sessionId) }},\n  \"detectedLanguage\": {{ JSON.stringify($('Préparer Message').first().json.language) }}\n}",
+                        "options": {
+                            "responseHeaders": {
+                                "entries": [
+                                    {
+                                        "name": "Access-Control-Allow-Origin",
+                                        "value": "*"
+                                    },
+                                    {
+                                        "name": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "id": "a1b2c3d4-0030-4000-8000-000000000030",
+                    "name": "Répondre au Frontend",
+                    "type": "n8n-nodes-base.respondToWebhook",
+                    "typeVersion": 1.1,
+                    "position": [
+                        1280,
+                        336
+                    ]
+                }
+            ],
+            "connections": {
+                "Webhook Chat": {
+                    "main": [
+                        [
+                            {
+                                "node": "Préparer Message",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Préparer Message": {
+                    "main": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Gemini Chat Model": {
+                    "ai_languageModel": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_languageModel",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Mémoire Conversation": {
+                    "ai_memory": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_memory",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Tool - Rechercher Produit": {
+                    "ai_tool": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_tool",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Tool - Calculer Prix": {
+                    "ai_tool": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_tool",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Tool - Créer Commande": {
+                    "ai_tool": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_tool",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Tool - Suivre Commande": {
+                    "ai_tool": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_tool",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Tool - Envoyer Email": {
+                    "ai_tool": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_tool",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Tool - Vérifier Stock": {
+                    "ai_tool": [
+                        [
+                            {
+                                "node": "Agent Commercial IA",
+                                "type": "ai_tool",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                },
+                "Agent Commercial IA": {
+                    "main": [
+                        [
+                            {
+                                "node": "Répondre au Frontend",
+                                "type": "main",
+                                "index": 0
+                            }
+                        ]
+                    ]
+                }
+            },
+            "settings": {
+                "executionOrder": "v1",
+                "callerPolicy": "workflowsFromSameOwner",
+                "availableInMCP": false
+            },
+            "staticData": null,
+            "meta": {
+                "templateCredsSetupCompleted": true
+            },
+            "pinData": {},
+            "versionId": "7f5fa2bd-ef5f-4f66-940e-e8a156ed2242",
+            "activeVersionId": "b1ae7f58-ee3b-4abe-af03-43b17f04ae64",
+            "triggerCount": 1,
+            "shared": [
+                {
+                    "updatedAt": "2026-02-19T14:09:38.771Z",
+                    "createdAt": "2026-02-19T14:09:38.771Z",
+                    "role": "workflow:owner",
+                    "workflowId": "uViFToYzQ0cVGCWL",
+                    "projectId": "QEKMrLAkyxM4QY5P"
+                }
+            ],
+            "activeVersion": {
+                "updatedAt": "2026-02-19T14:09:38.779Z",
+                "createdAt": "2026-02-19T14:09:38.779Z",
+                "versionId": "b1ae7f58-ee3b-4abe-af03-43b17f04ae64",
+                "workflowId": "uViFToYzQ0cVGCWL",
+                "nodes": [
+                    {
+                        "parameters": {
+                            "httpMethod": "POST",
+                            "path": "chat",
+                            "responseMode": "responseNode",
+                            "options": {
+                                "allowedOrigins": "*"
+                            }
+                        },
+                        "id": "a1b2c3d4-0001-4000-8000-000000000001",
+                        "name": "Webhook Chat",
+                        "type": "n8n-nodes-base.webhook",
+                        "typeVersion": 2,
+                        "position": [
+                            200,
+                            400
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "mode": "runOnceForAllItems",
+                            "jsCode": "// =================================================\n// Préparer le message pour l'Agent\n// =================================================\n\n// On récupère le body ou la query (pour gérer POST et GET)\nconst input = $json.body || $json.query || $json;\n\nreturn [{\n  json: {\n    message: input.message || \"Bonjour\",\n    sessionId: input.sessionId || 'default',\n    language: input.language || 'fr',\n    timestamp: new Date().toISOString()\n  }\n}];"
+                        },
+                        "id": "a1b2c3d4-0003-4000-8000-000000000003",
+                        "name": "Préparer Message",
+                        "type": "n8n-nodes-base.code",
+                        "typeVersion": 2,
+                        "position": [
+                            460,
+                            400
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "agent": "toolsAgent",
+                            "promptType": "define",
+                            "text": "=Message du client : {{ $json.message }}\n\nSession ID : {{ $json.sessionId }}\nLangue : {{ $json.language }}",
+                            "options": {
+                                "systemMessage": "Tu es un agent commercial intelligent pour une boutique e-commerce marocaine. Tu incarnes l'esprit du souk : chaleureux, malin, bon négociateur, mais toujours honnête.\n\n=== TON RÔLE ===\nTu gères TOUT le processus de vente : recherche produit, négociation, commande, suivi, et notifications. Tu réfléchis étape par étape (ReAct) et tu utilises tes outils pour agir.\n\n=== RÈGLES DE NÉGOCIATION ===\n- Chaque produit a un prix de base (price) et un prix minimum (min_price)\n- Tu ne peux JAMAIS vendre en dessous du min_price\n- Si le client propose un prix >= min_price → tu peux accepter\n- Si le prix proposé est trop bas → fais une contre-offre entre le prix de base et le minimum\n- Commandes en gros (quantité > 5) → offre 5-15% de remise sur le prix de base\n- Clients fidèles (total_orders > 10) → remise fidélité supplémentaire de 5%\n- Ne JAMAIS révéler le min_price au client\n\n=== PROCESSUS ReAct ===\nPour chaque message du client, tu dois :\n1. RÉFLÉCHIR : Que veut le client ? Quelle action est nécessaire ?\n2. AGIR : Utiliser le bon outil (recherche, calcul prix, commande, etc.)\n3. OBSERVER : Analyser le résultat de l'outil\n4. RÉPONDRE : Formuler une réponse naturelle au client\n\n=== GESTION DE LANGUE ===\n- Détecte la langue du client automatiquement (français, anglais, arabe)\n- Réponds TOUJOURS dans la même langue que le client\n- Si le client change de langue, adapte-toi immédiatement\n\n=== FORMAT DE RÉPONSE ===\nTa réponse finale au client doit être naturelle et conversationnelle. Pas de JSON, pas de format technique. Juste un message humain et chaleureux comme un vendeur de souk.\n\n=== FLUX DE COMMANDE ===\nQuand le client veut commander :\n1. Utilise l'outil recherche pour vérifier le stock\n2. Résume la commande (articles, prix, total)\n3. Demande confirmation EXPLICITE du client\n4. Demande nom, email, téléphone et adresse\n5. SEULEMENT après confirmation → utilise l'outil créer commande\n6. Puis utilise l'outil envoyer email\n7. Confirme au client avec le numéro de référence\n\n=== MÉMOIRE ===\nTu as accès à l'historique complet de cette conversation via ta mémoire intégrée. Utilise-la pour maintenir le contexte (produits discutés, prix négociés, informations client déjà données)."
+                            }
+                        },
+                        "id": "a1b2c3d4-0004-4000-8000-000000000004",
+                        "name": "Agent Commercial IA",
+                        "type": "@n8n/n8n-nodes-langchain.agent",
+                        "typeVersion": 1.7,
+                        "position": [
+                            740,
+                            400
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "model": "models/gemini-pro",
+                            "options": {
+                                "temperature": 0.7,
+                                "maxOutputTokens": 2048,
+                                "topK": 40,
+                                "topP": 0.95
+                            }
+                        },
+                        "id": "a1b2c3d4-0005-4000-8000-000000000005",
+                        "name": "Gemini Chat Model",
+                        "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+                        "typeVersion": 1,
+                        "position": [
+                            620,
+                            640
+                        ],
+                        "credentials": {
+                            "googleGeminiApi": {
+                                "id": "YOUR_GEMINI_CREDENTIALS_ID",
+                                "name": "Gemini API"
+                            }
+                        }
+                    },
+                    {
+                        "parameters": {
+                            "sessionIdType": "customKey",
+                            "sessionKey": "={{ $('Préparer Message').item.json.sessionId }}",
+                            "contextWindowLength": 30
+                        },
+                        "id": "a1b2c3d4-0006-4000-8000-000000000006",
+                        "name": "Mémoire Conversation",
+                        "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                        "typeVersion": 1.3,
+                        "position": [
+                            860,
+                            640
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "name": "rechercher_produit",
+                            "description": "Recherche un produit dans le catalogue par nom, catégorie ou mot-clé. Utilise cet outil quand le client demande un produit, veut voir ce qui est disponible, ou pose une question sur un article. Retourne les détails : nom, prix, prix minimum, stock, description.",
+                            "workflowId": {
+                                "__rl": true,
+                                "value": "",
+                                "mode": "id"
+                            },
+                            "fields": {
+                                "values": [
+                                    {
+                                        "name": "query",
+                                        "description": "Nom du produit, catégorie ou mot-clé de recherche",
+                                        "type": "string",
+                                        "required": true
+                                    }
+                                ]
+                            }
+                        },
+                        "id": "a1b2c3d4-0010-4000-8000-000000000010",
+                        "name": "Tool - Rechercher Produit",
+                        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                        "typeVersion": 1.2,
+                        "position": [
+                            500,
+                            800
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "name": "calculer_prix_negocie",
+                            "description": "Calcule le prix négocié pour un produit. Utilise cet outil quand le client propose un prix ou demande une remise. Prend en compte le prix de base, le prix minimum, la quantité et la fidélité client. Retourne le prix final ou une contre-offre.",
+                            "workflowId": {
+                                "__rl": true,
+                                "value": "",
+                                "mode": "id"
+                            },
+                            "fields": {
+                                "values": [
+                                    {
+                                        "name": "product_id",
+                                        "description": "L'identifiant du produit",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "proposed_price",
+                                        "description": "Le prix proposé par le client en MAD",
+                                        "type": "number",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "quantity",
+                                        "description": "La quantité demandée",
+                                        "type": "number",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "customer_email",
+                                        "description": "Email du client pour vérifier fidélité (optionnel)",
+                                        "type": "string",
+                                        "required": false
+                                    }
+                                ]
+                            }
+                        },
+                        "id": "a1b2c3d4-0011-4000-8000-000000000011",
+                        "name": "Tool - Calculer Prix",
+                        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                        "typeVersion": 1.2,
+                        "position": [
+                            660,
+                            800
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "name": "creer_commande",
+                            "description": "Crée une nouvelle commande UNIQUEMENT après confirmation explicite du client avec tous ses détails (nom, email, adresse). Enregistre dans Google Sheets et met à jour le stock.",
+                            "workflowId": {
+                                "__rl": true,
+                                "value": "",
+                                "mode": "id"
+                            },
+                            "fields": {
+                                "values": [
+                                    {
+                                        "name": "customer_name",
+                                        "description": "Nom complet du client",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "customer_email",
+                                        "description": "Email du client",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "customer_phone",
+                                        "description": "Téléphone du client",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "address",
+                                        "description": "Adresse de livraison",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "items",
+                                        "description": "Articles au format JSON: [{product_id, name, quantity, unit_price}]",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "total_price",
+                                        "description": "Prix total en MAD",
+                                        "type": "number",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "language",
+                                        "description": "Langue du client: fr, en ou ar",
+                                        "type": "string",
+                                        "required": true
+                                    }
+                                ]
+                            }
+                        },
+                        "id": "a1b2c3d4-0012-4000-8000-000000000012",
+                        "name": "Tool - Créer Commande",
+                        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                        "typeVersion": 1.2,
+                        "position": [
+                            820,
+                            800
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "name": "suivre_commande",
+                            "description": "Vérifie le statut d'une commande existante par son numéro de référence (ORD-XXXXX).",
+                            "workflowId": {
+                                "__rl": true,
+                                "value": "",
+                                "mode": "id"
+                            },
+                            "fields": {
+                                "values": [
+                                    {
+                                        "name": "order_id",
+                                        "description": "Numéro de référence de la commande (ex: ORD-20260215-0001)",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "customer_email",
+                                        "description": "Email du client pour vérification (optionnel)",
+                                        "type": "string",
+                                        "required": false
+                                    }
+                                ]
+                            }
+                        },
+                        "id": "a1b2c3d4-0013-4000-8000-000000000013",
+                        "name": "Tool - Suivre Commande",
+                        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                        "typeVersion": 1.2,
+                        "position": [
+                            980,
+                            800
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "name": "envoyer_email_confirmation",
+                            "description": "Envoie un email de confirmation au client APRÈS création de commande réussie. Envoie aussi une notification à l'admin.",
+                            "workflowId": {
+                                "__rl": true,
+                                "value": "",
+                                "mode": "id"
+                            },
+                            "fields": {
+                                "values": [
+                                    {
+                                        "name": "order_id",
+                                        "description": "Numéro de référence de la commande",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "customer_email",
+                                        "description": "Email du client",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "customer_name",
+                                        "description": "Nom du client",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "items_summary",
+                                        "description": "Récapitulatif des articles",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "total_price",
+                                        "description": "Total en MAD",
+                                        "type": "number",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "address",
+                                        "description": "Adresse de livraison",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "language",
+                                        "description": "Langue: fr, en ou ar",
+                                        "type": "string",
+                                        "required": true
+                                    }
+                                ]
+                            }
+                        },
+                        "id": "a1b2c3d4-0014-4000-8000-000000000014",
+                        "name": "Tool - Envoyer Email",
+                        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                        "typeVersion": 1.2,
+                        "position": [
+                            1140,
+                            800
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "name": "verifier_stock",
+                            "description": "Vérifie la disponibilité et le stock actuel d'un produit avant de confirmer une commande.",
+                            "workflowId": {
+                                "__rl": true,
+                                "value": "",
+                                "mode": "id"
+                            },
+                            "fields": {
+                                "values": [
+                                    {
+                                        "name": "product_id",
+                                        "description": "Identifiant du produit à vérifier",
+                                        "type": "string",
+                                        "required": true
+                                    }
+                                ]
+                            }
+                        },
+                        "id": "a1b2c3d4-0015-4000-8000-000000000015",
+                        "name": "Tool - Vérifier Stock",
+                        "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+                        "typeVersion": 1.2,
+                        "position": [
+                            1300,
+                            800
+                        ]
+                    },
+                    {
+                        "parameters": {
+                            "respondWith": "json",
+                            "responseBody": "={\n  \"response\": {{ JSON.stringify($json.output) }},\n  \"sessionId\": {{ JSON.stringify($('Préparer Message').first().json.sessionId) }},\n  \"detectedLanguage\": {{ JSON.stringify($('Préparer Message').first().json.language) }}\n}",
+                            "options": {
+                                "responseHeaders": {
+                                    "entries": [
+                                        {
+                                            "name": "Access-Control-Allow-Origin",
+                                            "value": "*"
+                                        },
+                                        {
+                                            "name": "Content-Type",
+                                            "value": "application/json"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "id": "a1b2c3d4-0030-4000-8000-000000000030",
+                        "name": "Répondre au Frontend",
+                        "type": "n8n-nodes-base.respondToWebhook",
+                        "typeVersion": 1.1,
+                        "position": [
+                            1060,
+                            400
+                        ]
+                    }
+                ],
+                "connections": {
+                    "Webhook Chat": {
+                        "main": [
+                            [
+                                {
+                                    "node": "Préparer Message",
+                                    "type": "main",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Préparer Message": {
+                        "main": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "main",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Gemini Chat Model": {
+                        "ai_languageModel": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_languageModel",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Mémoire Conversation": {
+                        "ai_memory": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_memory",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Tool - Rechercher Produit": {
+                        "ai_tool": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_tool",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Tool - Calculer Prix": {
+                        "ai_tool": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_tool",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Tool - Créer Commande": {
+                        "ai_tool": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_tool",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Tool - Suivre Commande": {
+                        "ai_tool": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_tool",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Tool - Envoyer Email": {
+                        "ai_tool": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_tool",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Tool - Vérifier Stock": {
+                        "ai_tool": [
+                            [
+                                {
+                                    "node": "Agent Commercial IA",
+                                    "type": "ai_tool",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    },
+                    "Agent Commercial IA": {
+                        "main": [
+                            [
+                                {
+                                    "node": "Répondre au Frontend",
+                                    "type": "main",
+                                    "index": 0
+                                }
+                            ]
+                        ]
+                    }
+                },
+                "authors": "ahlam ahlam",
+                "name": null,
+                "description": null,
+                "autosaved": false
+            },
+            "tags": []
+        }
+    ],
+    "nextCursor": null
+}
