@@ -1,68 +1,65 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@theme {
+  --color-souk-emerald: #064e3b;
+  --color-souk-gold: #b45309;
+  --color-souk-crimson: #991b1b;
+  --color-souk-sand: #fffbeb;
+  --color-souk-cream: #fafaf9;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@layer base {
+  body {
+    @apply bg-souk-cream text-slate-800 font-sans min-h-screen m-0 antialiased;
   }
-  a:hover {
-    color: #747bff;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-souk-emerald tracking-tight;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@layer components {
+  .souk-card {
+    @apply bg-white rounded-2xl   border border-stone-200/60 overflow-hidden transition-all duration-300 hover:-translate-y-1;
   }
+
+  .btn-primary {
+    @apply bg-souk-emerald text-white px-8 py-3 rounded-full font-bold transition-all duration-300 hover:bg-emerald-950 active:scale-95 shadow-lg shadow-emerald-900/10 flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-souk-gold text-white px-8 py-3 rounded-full font-bold transition-all duration-300 hover:bg-amber-800 active:scale-95 shadow-lg shadow-amber-900/10 flex items-center justify-center gap-2;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+
+  .zellige-overlay {
+    background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+    opacity: 0.05;
+  }
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
