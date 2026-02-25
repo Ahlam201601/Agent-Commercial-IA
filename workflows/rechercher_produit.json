@@ -30,7 +30,7 @@
                         {
                             "key": "name",
                             "operator": "contains",
-                            "value": "={{ $json.query }}"
+                            "value": "={{ $json.query || $json.body?.query || $json.message || \"\" }}"
                         }
                     ]
                 }
